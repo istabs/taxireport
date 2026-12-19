@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
-      # Só a aplicação; nunca pastas de dados.
-      - run: mkdir _site && cp -r index.html gestor.html *.webmanifest sw.js js css vendor assets formularios _site/
+      # Só a aplicação, com a versão carimbada; nunca pastas de dados.
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

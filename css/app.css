@@ -57,6 +57,9 @@ dialog.dlg label { display: grid; gap: 4px; margin: 10px 0; } dialog.dlg label.l
 .dlg-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 10; } .toast { background: #1c1c1e; color: #fff; padding: 8px 14px; border-radius: 8px; max-width: 360px; } .toast.error { background: var(--bad); }
 
+.atualizacao { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 8px 16px; background: #eef3fe; border-bottom: 1px solid #b4c9f7; } .atualizacao[hidden] { display: none; }
+#pe { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 24px 16px; color: var(--muted); font-size: 12px; } #pe button.link { color: var(--accent); }
+
 /* motorista: telemóvel, dedos e sol */
 .form { max-width: 480px; margin: 0 auto; font-size: 16px; }
 .form .field { display: grid; gap: 4px; margin: 12px 0; align-content: start; min-width: 0; } .form .obr { color: var(--bad); }
@@ -70,7 +73,7 @@ pre.mensagem { background: var(--bg2); border: 1px solid var(--line); border-rad
 details.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 8px 0; } details.card summary { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
 
 @media print {
-  #hdr, nav.tabs, .nao-imprimir, .toasts { display: none !important; }
+  #hdr, #pe, .atualizacao, nav.tabs, .nao-imprimir, .toasts { display: none !important; }
   @page { size: A4 landscape; margin: 10mm; }
   main { padding: 0; } .rolar { overflow: visible; } table.list { font-size: 9px; } table.list th { font-size: 8px; } table.list th, table.list td { padding: 3px; }
   .filters select { border: 0; padding: 0; appearance: none; font-weight: 600; } button.ligacao { color: inherit; }

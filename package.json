@@ -1,11 +1,13 @@
 {
   "name": "taxi-report",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=20.11" },
   "scripts": {
     "start": "node serve.js",
+    "build": "node ferramentas/construir.js",
+    "start:pwa": "node ferramentas/construir.js && node serve.js 8001 _site",
     "test": "node --test testes/*.test.js"
   }
 }

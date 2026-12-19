@@ -59,7 +59,3 @@ export async function copiar(texto) {
 export const num = (v, casas = 2) => (v === null || v === undefined ? '' :
   v.toLocaleString('pt-PT', { minimumFractionDigits: casas, maximumFractionDigits: casas, useGrouping: 'always' }));
 export const dia = (d) => d.split('-').reverse().join('/');
-
-export function registarSW() {
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
-}

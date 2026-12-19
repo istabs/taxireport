@@ -145,7 +145,7 @@ export class Repositorio {
     for (const b of extrairBlocos(entrada)) {
       let spec;
       try { spec = await this.spec(b.form, b.versao); }
-      catch { res.push({ estado: 'erro', n: b.n, notas: [`Formulário desconhecido: ${b.form} v${b.versao}`], registo: null }); continue; }
+      catch { res.push({ estado: 'erro', n: b.n, notas: [`Formulário desconhecido: ${b.form} v${b.versao}. Se é recente, atualize esta aplicação.`], registo: null }); continue; }
       const l = lerBloco(spec, b), notas = [...l.erros];
       const m = this.frota.motorista.find((x) => x.codigo === l.envio.motorista);
       if (!m) notas.push(`Motorista ${l.envio.motorista || '?'} não existe na frota`);
