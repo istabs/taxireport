@@ -1,0 +1,241 @@
+# Fecho de turno. Reproduz o talão em papel.
+#
+# NÃO alterar depois de estar em uso: as mensagens antigas são lidas com esta
+# especificação. Para mudar, copiar para turno.v2.toml, pôr versao = 2 e
+# atualizar indice.toml.
+
+id = "turno"
+versao = 1
+titulo = "Fecho de turno"
+
+# tipos: taxi, data, hora, inteiro, decimal, texto
+# Em branco, um campo numérico conta como zero nos cálculos.
+
+[[campo]]
+chave = "taxi"
+rotulo = "Táxi"
+tipo = "taxi"
+obrigatorio = true
+
+[[campo]]
+chave = "data"
+rotulo = "Data (início do turno)"
+tipo = "data"
+obrigatorio = true
+
+[[campo]]
+chave = "inicio"
+rotulo = "Início"
+tipo = "hora"
+obrigatorio = true
+grupo = "Horas"
+
+[[campo]]
+chave = "fim"
+rotulo = "Fim"
+tipo = "hora"
+obrigatorio = true
+grupo = "Horas"
+
+[[campo]]
+chave = "tax0"
+rotulo = "Início do turno"
+titulo = "Taxímetro início"
+tipo = "decimal"
+obrigatorio = true
+grupo = "Taxímetro"
+
+[[campo]]
+chave = "tax1"
+rotulo = "Fim do turno"
+titulo = "Taxímetro fim"
+tipo = "decimal"
+obrigatorio = true
+grupo = "Taxímetro"
+
+[[campo]]
+chave = "km0"
+rotulo = "Início do turno"
+titulo = "Km início"
+tipo = "inteiro"
+obrigatorio = true
+grupo = "Quilómetros"
+
+[[campo]]
+chave = "km1"
+rotulo = "Fim do turno"
+titulo = "Km fim"
+tipo = "inteiro"
+obrigatorio = true
+grupo = "Quilómetros"
+
+[[campo]]
+chave = "gasoleo"
+rotulo = "Valor (€)"
+titulo = "Gasóleo €"
+tipo = "decimal"
+grupo = "Gasóleo"
+
+[[campo]]
+chave = "litros"
+rotulo = "Litros"
+titulo = "Gasóleo L"
+tipo = "decimal"
+grupo = "Gasóleo"
+
+[[campo]]
+chave = "creditos"
+rotulo = "Créditos (€)"
+tipo = "decimal"
+
+[[campo]]
+chave = "multibanco"
+rotulo = "Multibanco (€)"
+tipo = "decimal"
+
+[[campo]]
+chave = "outras"
+rotulo = "Outras despesas (€)"
+tipo = "decimal"
+
+[[campo]]
+chave = "portagens"
+rotulo = "Portagens (€)"
+tipo = "decimal"
+
+[[campo]]
+chave = "obs"
+rotulo = "Observações"
+tipo = "texto"
+max = 200
+
+# Calculados por ordem; podem usar os anteriores.
+# "percentagem" vem da configuração do motorista.
+
+[[calculado]]
+chave = "valor"
+rotulo = "Valor do turno"
+formula = "tax1 - tax0"
+casas = 2
+unidade = "€"
+
+[[calculado]]
+chave = "parte"
+rotulo = "% a entregar"
+formula = "valor * percentagem / 100"
+casas = 2
+unidade = "€"
+
+[[calculado]]
+chave = "km"
+rotulo = "Km efetuados"
+formula = "km1 - km0"
+casas = 0
+unidade = "km"
+
+[[calculado]]
+chave = "horas"
+rotulo = "Duração"
+formula = "horas(inicio, fim)"
+casas = 2
+unidade = "h"
+
+[[calculado]]
+chave = "total"
+rotulo = "Valor total a entregar"
+rotulo_negativo = "A receber da empresa"
+formula = "parte - gasoleo - creditos - multibanco - outras - portagens"
+casas = 2
+unidade = "€"
+destaque = true
+
+# nivel "erro" impede o envio; "aviso" só chama a atenção.
+
+[[regra]]
+quando = "tax1 < tax0"
+mensagem = "O taxímetro no fim é menor do que no início."
+nivel = "erro"
+
+[[regra]]
+quando = "km1 < km0"
+mensagem = "Os km no fim são menores do que no início."
+nivel = "erro"
+
+[[regra]]
+quando = "km > 800"
+mensagem = "Mais de 800 km num turno. Confirme os quilómetros."
+nivel = "aviso"
+
+[[regra]]
+quando = "valor > 1000"
+mensagem = "Mais de 1000 € num turno. Confirme o taxímetro."
+nivel = "aviso"
+
+[[regra]]
+quando = "horas > 14"
+mensagem = "Turno com mais de 14 horas. Confirme as horas."
+nivel = "aviso"
+
+[[regra]]
+quando = "gasoleo > 0 and litros == 0"
+mensagem = "Faltam os litros de gasóleo."
+nivel = "aviso"
+
+[[regra]]
+quando = "litros > 0 and gasoleo == 0"
+mensagem = "Faltam os euros de gasóleo."
+nivel = "aviso"
+
+# Linhas da mensagem. Uma linha sem nenhum valor é omitida.
+
+[[linha]]
+etiqueta = "Taxi"
+modelo = "{taxi}"
+
+[[linha]]
+etiqueta = "Motorista"
+modelo = "{motorista_nome} ({motorista})"
+
+[[linha]]
+etiqueta = "Data"
+modelo = "{data}"
+
+[[linha]]
+etiqueta = "Horas"
+modelo = "{inicio}-{fim}"
+
+[[linha]]
+etiqueta = "Taximetro"
+modelo = "{tax0} > {tax1}"
+
+[[linha]]
+etiqueta = "Km"
+modelo = "{km0} > {km1}"
+
+[[linha]]
+etiqueta = "Gasoleo"
+modelo = "{gasoleo} EUR / {litros} L"
+
+[[linha]]
+etiqueta = "Creditos"
+modelo = "{creditos}"
+
+[[linha]]
+etiqueta = "Multibanco"
+modelo = "{multibanco}"
+
+[[linha]]
+etiqueta = "Outras despesas"
+modelo = "{outras}"
+
+[[linha]]
+etiqueta = "Portagens"
+modelo = "{portagens}"
+
+[[linha]]
+etiqueta = "Obs"
+modelo = "{obs}"
+
+[[linha]]
+etiqueta = "A entregar"
+modelo = "{total}"

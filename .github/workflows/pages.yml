@@ -1,0 +1,23 @@
+# Testa e publica no GitHub Pages. Ativar em Settings > Pages > Source: GitHub Actions.
+name: Publicar
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pub.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      # Só a aplicação; nunca pastas de dados.
+      - run: mkdir _site && cp -r index.html gestor.html *.webmanifest sw.js js css vendor assets formularios _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: pub
+        uses: actions/deploy-pages@v4

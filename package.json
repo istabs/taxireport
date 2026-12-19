@@ -1,0 +1,11 @@
+{
+  "name": "taxi-report",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test testes/*.test.js"
+  }
+}
