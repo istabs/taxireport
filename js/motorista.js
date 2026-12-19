@@ -1,7 +1,8 @@
 // Página do motorista: preencher, rever e enviar. Tudo fica no telemóvel (localStorage).
 import { calcular, codificarConfig, criarMensagem, dependencias, hoje, lerCampo, lerConfig, verificarRegras } from './nucleo.js';
 import { lerSpecAtual } from './especificacoes.js';
-import { aviso, copiar, dia, encher, h, num, registarSW, tentar } from './ui.js';
+import { iniciarAplicacao, sugerirIphone } from './atualizacao.js';
+import { aviso, copiar, dia, encher, h, num, tentar } from './ui.js';
 
 const app = document.getElementById('app'), hdr = document.getElementById('hdr');
 const demo = new URLSearchParams(location.search).has('demo');
@@ -110,7 +111,8 @@ function formulario() {
     h('p', { class: 'muted' }, 'Pode preencher os valores iniciais agora e o resto no fim do turno. O que escrever fica guardado.'),
     blocos.map((b) => (b.grupo ? h('fieldset', null, h('legend', null, b.grupo), h('div', { class: 'par' }, b.campos.map(campo))) : b.campos.map(campo))),
     h('section', { class: 'resumo' }, spec.calculado.map((c) => (calcs[c.chave] = h('div', { class: c.destaque ? 'destaque' : '' })))),
-    avisos, h('button', { type: 'submit', class: 'primary grande' }, 'Rever e enviar')));
+    avisos, h('button', { type: 'submit', class: 'primary grande' }, 'Rever e enviar'),
+    sugerirIphone() && h('p', { class: 'small muted' }, 'Para instalar no iPhone: Partilhar > Adicionar ao ecrã principal. Na primeira abertura, cole lá o link que recebeu do gestor.')));
   atualizar();
 }
 
@@ -188,4 +190,5 @@ tentar(async () => {
   await verFragmento();
   mostrar();
 });
-registarSW();
+iniciarAplicacao();
+navigator.storage?.persist?.().catch(() => {}); // pede ao browser que não apague o histórico

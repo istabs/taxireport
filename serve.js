@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Servidor estático local para experimentar: node serve.js [porta]. Adaptado do WABS.
+// Servidor estático local para experimentar: node serve.js [porta] [pasta]. Adaptado do WABS.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const raiz = import.meta.dirname, porta = Number(process.argv[2] || process.env.PORT || 8000);
+const raiz = path.resolve(process.argv[3] || import.meta.dirname), porta = Number(process.argv[2] || process.env.PORT || 8000);
 const PUBLICO = new Set(['index.html', 'gestor.html', 'manifest.webmanifest', 'gestor.webmanifest', 'sw.js', 'js', 'css', 'vendor', 'assets', 'formularios']);
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.toml': 'text/plain; charset=utf-8' };

@@ -4,8 +4,9 @@ import { Repositorio, folhaTurnos, idValido } from './repositorio.js';
 import { agrupar, alertas, COLUNAS, idDe, somar, validos } from './relatorios.js';
 import { escolherPasta, pastaDemo, podeEscolher, reabrir, SoLeitura, ultimaPasta } from './armazenamento.js';
 import { lerSpec, lerSpecAtual } from './especificacoes.js';
+import { iniciarAplicacao } from './atualizacao.js';
 import { criarXlsx } from './xlsx.js';
-import { aviso, copiar, dia, dialogo, encher, h, num, registarSW, tentar } from './ui.js';
+import { aviso, copiar, dia, dialogo, encher, h, num, tentar } from './ui.js';
 
 const app = document.getElementById('app'), hdr = document.getElementById('hdr');
 const q = new URLSearchParams(location.search), demo = q.has('demo');
@@ -315,4 +316,4 @@ tentar(async () => {
   if (u?.pasta) return usar(u.pasta);
   portao(u?.handle);
 });
-registarSW();
+iniciarAplicacao();

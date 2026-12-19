@@ -41,6 +41,20 @@ A demonstração usa dados fictícios guardados no browser, sem tocar em nenhuma
 
 Para corrigir um relatório, o motorista usa *Enviados > Corrigir*. O gestor pode anular um turno, com motivo. Nada é apagado.
 
+## Instalação e atualizações
+
+As duas páginas instalam-se como aplicações (PWA), com o botão *Instalar aplicação* no rodapé (Chrome, Edge, Android). No iPhone: *Partilhar > Adicionar ao ecrã principal*.
+
+Cada push para `main` publica uma versão nova. Não é preciso reinstalar nem mudar números à mão:
+
+1. A aplicação procura versões novas ao abrir, ao voltar a ela e de hora a hora. Também há *Procurar atualizações* no rodapé.
+2. Descarrega a versão nova completa em segundo plano e verifica cada ficheiro. Se a publicação estiver a meio ou a rede falhar, mantém a atual e tenta mais tarde.
+3. Mostra *Há uma versão nova* com o botão *Atualizar*. Quem não carregar recebe-a depois de fechar a aplicação por completo e voltar a abri-la.
+
+Configuração, rascunho, histórico e pasta de dados mantêm-se. Já a percentagem, os táxis e os contactos de um motorista não vêm nas atualizações: mudam com um link novo.
+
+A versão em uso aparece no rodapé, por exemplo `0.2.0-1a2b3c4`: o número do `package.json` e um resumo do conteúdo.
+
 ## Dados
 
 ```
@@ -59,7 +73,7 @@ O formulário é definido em `formularios/turno.v1.toml`: campos, cálculos, reg
 
 1. copiar para `turno.v2.toml`, pôr `versao = 2` e fazer as alterações;
 2. indicar `atual = "turno.v2"` em `formularios/indice.toml`;
-3. acrescentar o ficheiro novo à lista em `sw.js` e mudar aí o nome da cache.
+3. publicar. Os telemóveis passam a usar o formulário novo quando se atualizam, e o gestor deve atualizar também, para o conseguir ler.
 
 Não alterar uma versão já usada: as mensagens antigas são lidas com ela. Os relatórios usam as chaves da versão 1 (`valor`, `km`, `gasoleo`…), por isso convém mantê-las.
 
@@ -75,4 +89,4 @@ Não alterar uma versão já usada: as mensagens antigas são lidas com ela. Os 
 
 ## Desenvolvimento
 
-`npm test` corre os testes. `vendor/smol-toml.js` é a biblioteca [smol-toml](https://github.com/squirrelchat/smol-toml) 1.9.1 (BSD-3-Clause). O aspeto, o armazenamento e o servidor local são adaptados do WABS.
+`npm start` serve o código diretamente, sem cópia offline. `npm run start:pwa` constrói e serve a versão a publicar em <http://localhost:8001/>, para experimentar instalação e atualizações. `npm test` corre os testes. `vendor/smol-toml.js` é a biblioteca [smol-toml](https://github.com/squirrelchat/smol-toml) 1.9.1 (BSD-3-Clause). O aspeto, o armazenamento e o servidor local são adaptados do WABS.
