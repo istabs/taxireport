@@ -19,6 +19,7 @@ main { padding: 16px clamp(16px, 2.5vw, 48px); }
 .small { font-size: 12px; } .erro { color: var(--bad); font-size: 13px; margin: 0; }
 .gate { max-width: 560px; margin: 48px auto; } .gate textarea { width: 100%; }
 
+[hidden] { display: none !important; }
 button, .btn { font: inherit; padding: 5px 12px; border: 1px solid #c8ccd2; border-radius: 6px; background: #fff; color: var(--fg); cursor: pointer; display: inline-block; }
 button:hover, .btn:hover { background: var(--bg2); text-decoration: none; }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.primary:hover { background: #1d4fd0; }
@@ -57,7 +58,7 @@ dialog.dlg label { display: grid; gap: 4px; margin: 10px 0; } dialog.dlg label.l
 .dlg-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 10; } .toast { background: #1c1c1e; color: #fff; padding: 8px 14px; border-radius: 8px; max-width: 360px; } .toast.error { background: var(--bad); }
 
-.atualizacao { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 8px 16px; background: #eef3fe; border-bottom: 1px solid #b4c9f7; } .atualizacao[hidden] { display: none; }
+.atualizacao { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 8px 16px; background: #eef3fe; border-bottom: 1px solid #b4c9f7; }
 #pe { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 24px 16px; color: var(--muted); font-size: 12px; } #pe button.link { color: var(--accent); }
 
 /* motorista: telemóvel, dedos e sol */
