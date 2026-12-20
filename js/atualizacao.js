@@ -1,6 +1,6 @@
 // Instalação como aplicação, versão em uso e atualizações. Comum às duas páginas.
 import { versao } from './versao.js';
-import { aviso, encher, h } from './ui.js';
+import { aviso, dialogo, encher, h } from './ui.js';
 
 const HORA = 3600000;
 const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -8,14 +8,20 @@ const instalada = () => matchMedia('(display-mode: standalone)').matches || navi
 export function iniciarAplicacao() {
   const faixa = h('div', { class: 'atualizacao', role: 'status', hidden: true });
   const procurar = h('button', { class: 'link', hidden: true }, 'Procurar atualizações');
-  const instalar = h('button', { hidden: true }, 'Instalar aplicação');
+  const instalar = h('button', { hidden: instalada() }, 'Instalar aplicação');
   document.getElementById('hdr').after(faixa);
   document.body.append(h('footer', { id: 'pe' }, h('span', null, versao === 'dev' ? 'versão de desenvolvimento' : `versão ${versao}`), procurar, instalar));
 
   let pedido;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; instalar.hidden = false; });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; });
   addEventListener('appinstalled', () => { instalar.hidden = true; });
-  instalar.onclick = () => { instalar.hidden = true; pedido.prompt(); };
+  // O browser só dá o pedido quando quer, e cada um serve uma vez. Sem ele, explica-se o caminho manual.
+  instalar.onclick = async () => {
+    const p = pedido;
+    pedido = null;
+    try { if (p) { await p.prompt(); return; } } catch (e) { console.warn('Pedido de instalação recusado:', e); }
+    dialogo({ titulo: 'Instalar aplicação', corpo: comoInstalar(), ok: null, cancelar: 'Fechar' });
+  };
 
   if (!('serviceWorker' in navigator)) return;
   if (versao === 'dev') { limparCopias(); return; }
@@ -70,5 +76,13 @@ async function registar(faixa, procurar) {
   };
 }
 
-// iPhone: não há botão de instalar, e a aplicação instalada não herda os dados do Safari.
+function comoInstalar() {
+  const ua = navigator.userAgent;
+  const passos = /iPhone|iPad/.test(ua) ? 'No Safari, toque em Partilhar e depois em «Adicionar ao ecrã principal».'
+    : /Android/.test(ua) ? 'No Chrome, abra o menu ⋮ e toque em «Adicionar ao ecrã principal» ou «Instalar aplicação».'
+      : 'No Chrome, abra o menu ⋮ e escolha «Transmitir, guardar e partilhar» > «Instalar página como app». No Edge, abra o menu … e escolha «Aplicações».';
+  return [h('p', null, 'O browser não abriu o pedido de instalação. Pode já ter a aplicação instalada: procure-a junto das outras aplicações.'), h('p', null, passos)];
+}
+
+// iPhone: não há pedido de instalação, e a aplicação instalada não herda os dados do Safari.
 export const sugerirIphone = () => /iPhone|iPad/.test(navigator.userAgent) && !instalada();
